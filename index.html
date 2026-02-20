@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Driven Finance App Flow</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            /* Dark background matching the app wrapper */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Custom scrollbar hiding */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        /* Tree Animation (simple pulse for now) */
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .tree-container {
+            animation: breathe 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content (Dashboard) -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-4" id="main-content">
+
+            <!-- Header Section -->
+            <div class="bg-[#0F172A] px-5 pb-6 pt-4 rounded-b-3xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-[#94A3B8] text-xs">Good Morning 👋</p>
+                        <h1 class="text-white text-xl font-bold">User</h1>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-[#1E293B] px-3 py-1.5 rounded-full cursor-pointer hover:bg-[#334155] transition-colors"
+                        onclick="window.location.href='rewards.html'">
+                        <i data-lucide="flame" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+                        <span class="text-[#F59E0B] text-xs font-semibold">12 day streak</span>
+                    </div>
+                </div>
+
+                <!-- Financial Tree Placeholder (SVG) -->
+                <div class="flex justify-center py-2 tree-container">
+                    <svg width="180" height="180" viewBox="0 0 300 300" class="overflow-visible">
+                        <!-- Ground -->
+                        <ellipse cx="150" cy="235" rx="80" ry="12" fill="#92400E" opacity="0.15"></ellipse>
+                        <ellipse cx="150" cy="232" rx="65" ry="8" fill="#22C55E" opacity="0.2"></ellipse>
+
+                        <!-- Trunk -->
+                        <path d="M142,230 Q140,185 145,130 L155,130 Q160,185 158,230 Z" fill="#92400E"></path>
+
+                        <!-- Branches -->
+                        <path d="M150,160 Q130,135 110,110" stroke="#92400E" stroke-width="3" fill="none"></path>
+                        <path d="M150,150 Q170,125 190,100" stroke="#92400E" stroke-width="3" fill="none"></path>
+
+                        <!-- Leaves (Simple Representation) -->
+                        <circle cx="110" cy="110" r="15" fill="#22C55E" opacity="0.7"></circle>
+                        <circle cx="190" cy="100" r="15" fill="#22C55E" opacity="0.7"></circle>
+                        <circle cx="150" cy="90" r="25" fill="#22C55E" opacity="0.8"></circle>
+                        <circle cx="130" cy="120" r="12" fill="#84CC16" opacity="0.7"></circle>
+                        <circle cx="170" cy="115" r="12" fill="#84CC16" opacity="0.7"></circle>
+
+                        <!-- Health Text -->
+                        <text x="150" y="280" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">🌿
+                            Growing Well</text>
+                        <text x="150" y="295" text-anchor="middle" font-size="12" fill="#64748B">Financial Health:
+                            72%</text>
+                    </svg>
+                </div>
+
+                <!-- Health Score Ring -->
+                <div class="flex items-center justify-center gap-6 mt-2">
+                    <div class="text-center">
+                        <div class="relative w-16 h-16 mx-auto">
+                            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="#1E293B" stroke-width="3"></path>
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round"
+                                    stroke-dasharray="72, 100"></path>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-white text-sm font-bold">72</span>
+                            </div>
+                        </div>
+                        <p class="text-[#94A3B8] text-[10px] mt-1">Health Score</p>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-white text-lg font-bold">₹+12,450</p>
+                        <p class="text-[#94A3B8] text-[10px]">Monthly Surplus</p>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-[#22C55E] text-lg font-bold">24%</p>
+                        <p class="text-[#94A3B8] text-[10px]">Savings Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Snapshot Cards -->
+            <div class="px-5 mt-5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white rounded-2xl p-4 border border-[#E2E8F0] animate-fade-in delay-100">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-[#FEF2F2] flex items-center justify-center">
+                                <i data-lucide="trending-down" class="w-3.5 h-3.5 text-[#EF4444]"></i>
+                            </div>
+                            <span class="text-[#64748B] text-[10px]">Total Debt</span>
+                        </div>
+                        <p class="text-[#0F172A] text-lg font-bold">₹4.2L</p>
+                        <div class="flex items-center gap-1 mt-1">
+                            <i data-lucide="arrow-down-right" class="w-2.5 h-2.5 text-[#22C55E]"></i>
+                            <span class="text-[#22C55E] text-[10px] font-medium">-8.2% this month</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-[#E2E8F0] animate-fade-in delay-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-[#F0FDF4] flex items-center justify-center">
+                                <i data-lucide="wallet" class="w-3.5 h-3.5 text-[#22C55E]"></i>
+                            </div>
+                            <span class="text-[#64748B] text-[10px]">Portfolio</span>
+                        </div>
+                        <p class="text-[#0F172A] text-lg font-bold">₹12.5L</p>
+                        <div class="flex items-center gap-1 mt-1">
+                            <i data-lucide="arrow-up-right" class="w-2.5 h-2.5 text-[#22C55E]"></i>
+                            <span class="text-[#22C55E] text-[10px] font-medium">+12.4% growth</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-[#E2E8F0] animate-fade-in delay-300">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-[#F5F3FF] flex items-center justify-center">
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#8B5CF6]"></i>
+                            </div>
+                            <span class="text-[#64748B] text-[10px]">Monthly EMIs</span>
+                        </div>
+                        <p class="text-[#0F172A] text-lg font-bold">₹35.2K</p>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="text-[#64748B] text-[10px]">3 active EMIs</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-[#E2E8F0] animate-fade-in delay-400">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-[#FFFBEB] flex items-center justify-center">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+                            </div>
+                            <span class="text-[#64748B] text-[10px]">Spend Alerts</span>
+                        </div>
+                        <p class="text-[#0F172A] text-lg font-bold">2</p>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="text-[#F59E0B] text-[10px] font-medium">Budget exceeded</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Command Center -->
+            <div class="px-5 mt-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-[#0F172A] text-sm font-semibold">AI Command Center</h3>
+                    <div class="flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3 h-3 text-[#22C55E]"></i>
+                        <span class="text-[#22C55E] text-[10px] font-medium">AI Powered</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2">
+                    <button
+                        class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white border border-[#E2E8F0] hover:scale-95 transition-transform"
+                        onclick="window.location.href='debt-manager.html'">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#FEF2F2]">
+                            <i data-lucide="trending-down" class="w-5 h-5 text-[#EF4444]"></i>
+                        </div>
+                        <span
+                            class="text-[#0F172A] text-[10px] text-center font-medium leading-[1.2]">Debt<br>Manager</span>
+                    </button>
+
+                    <button
+                        class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white border border-[#E2E8F0] hover:scale-95 transition-transform"
+                        onclick="window.location.href='emi-optimizer.html'">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F5F3FF]">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-[#8B5CF6]"></i>
+                        </div>
+                        <span
+                            class="text-[#0F172A] text-[10px] text-center font-medium leading-[1.2]">EMI<br>Optimizer</span>
+                    </button>
+
+                    <button
+                        class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white border border-[#E2E8F0] hover:scale-95 transition-transform"
+                        onclick="window.location.href='spend-blocker.html'">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#FFFBEB]">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-[#F59E0B]"></i>
+                        </div>
+                        <span
+                            class="text-[#0F172A] text-[10px] text-center font-medium leading-[1.2]">Spend<br>Blocker</span>
+                    </button>
+
+                    <button
+                        class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white border border-[#E2E8F0] hover:scale-95 transition-transform"
+                        onclick="window.location.href='portfolio.html'">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F0F9FF]">
+                            <i data-lucide="pie-chart" class="w-5 h-5 text-[#0EA5E9]"></i>
+                        </div>
+                        <span
+                            class="text-[#0F172A] text-[10px] text-center font-medium leading-[1.2]">Portfolio<br>Analyzer</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Insight Card -->
+            <div class="px-5 mt-5">
+                <div class="bg-gradient-to-r from-[#0F172A] to-[#1E293B] rounded-2xl p-4 cursor-pointer hover:opacity-90 transition-opacity"
+                    onclick="window.location.href='insights.html'">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#22C55E]/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-[#22C55E]"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white text-sm font-semibold">AI Recommendation</p>
+                            <p class="text-[#94A3B8] text-xs mt-1">
+                                Pay off your Credit Card debt first — you'll save ₹2,550/month in interest and your tree
+                                will grow 2 new branches! 🌿
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B] mt-1"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Row -->
+            <div class="px-5 mt-5">
+                <div class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
+                    <button
+                        class="flex-shrink-0 px-4 py-2.5 bg-white border border-[#E2E8F0] rounded-full text-[#0F172A] text-xs font-medium hover:bg-gray-50 transition-colors"
+                        onclick="window.location.href='simulator.html'">🎯 Simulator</button>
+                    <button
+                        class="flex-shrink-0 px-4 py-2.5 bg-white border border-[#E2E8F0] rounded-full text-[#0F172A] text-xs font-medium hover:bg-gray-50 transition-colors"
+                        onclick="window.location.href='timeline.html'">📊 Timeline</button>
+                    <button
+                        class="flex-shrink-0 px-4 py-2.5 bg-white border border-[#E2E8F0] rounded-full text-[#0F172A] text-xs font-medium hover:bg-gray-50 transition-colors"
+                        onclick="window.location.href='rewards.html'">🏆 Rewards</button>
+                    <button
+                        class="flex-shrink-0 px-4 py-2.5 bg-white border border-[#E2E8F0] rounded-full text-[#0F172A] text-xs font-medium hover:bg-gray-50 transition-colors"
+                        onclick="alert('Settings')">⚙️ Settings</button>
+                </div>
+            </div>
+
+            <div class="h-20"></div> <!-- Spacer for bottom nav -->
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Home')">
+                <div class="absolute -top-2 w-8 h-1 bg-[#22C55E] rounded-full"></div>
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#0F172A]" stroke-width="2.5"></i>
+                <span class="text-[10px] text-[#0F172A] font-semibold">Home</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='goals.html'">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='insights.html'">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='notifications.html'">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='profile.html'">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

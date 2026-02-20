@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header with Profile -->
+                <div class="bg-[#0F172A] px-5 pb-6 pt-4 rounded-b-3xl">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-[#22C55E] to-[#0EA5E9] rounded-2xl flex items-center justify-center shadow-lg">
+                            <i data-lucide="user" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h1 class="text-white text-lg font-bold">Aryan</h1>
+                            <p class="text-[#94A3B8] text-xs">Member since Jan 2026</p>
+                            <div class="flex items-center gap-3 mt-1">
+                                <span class="text-[#22C55E] text-[10px] font-semibold">Score: 72</span>
+                                <span class="text-[#F59E0B] text-[10px] font-semibold">🔥 12 streak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Tree -->
+                    <div class="flex justify-center">
+                        <div class="relative w-[80px] h-[80px] mx-auto opacity-90">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <ellipse cx="50" cy="90" rx="30" ry="10" fill="#92400E" opacity="0.3" />
+                                <path d="M45,90 Q40,60 50,40 L55,40 Q60,60 55,90 Z" fill="#92400E" />
+                                <circle cx="35" cy="40" r="15" fill="#22C55E" opacity="0.8" />
+                                <circle cx="65" cy="35" r="15" fill="#22C55E" opacity="0.8" />
+                                <circle cx="50" cy="25" r="22" fill="#22C55E" opacity="0.9" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Income Edit Modal (Hidden by default) -->
+                <div class="px-5 mt-4 hidden" id="income-edit-container">
+                    <div class="bg-white rounded-2xl border-2 border-[#22C55E] p-4 slide-up"
+                        style="animation: slideIn 0.3s forwards">
+                        <p class="text-[#0F172A] text-sm mb-2 font-semibold">Update Monthly Income</p>
+                        <div class="flex gap-2">
+                            <div class="relative flex-1">
+                                <i data-lucide="indian-rupee"
+                                    class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]"></i>
+                                <input type="number" value="120000" id="income-input"
+                                    class="w-full bg-[#F1F5F9] pl-8 pr-3 py-2.5 rounded-xl text-[#0F172A] border border-[#E2E8F0] focus:border-[#22C55E] focus:outline-none" />
+                            </div>
+                            <button
+                                class="px-4 bg-[#22C55E] text-white rounded-xl text-sm font-semibold hover:bg-green-600 transition-colors"
+                                onclick="saveIncome()">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Sections -->
+                <div id="menu-sections">
+                    <!-- JS Injected -->
+                </div>
+
+                <!-- Logout -->
+                <div class="px-5 mt-5">
+                    <button
+                        class="w-full py-3.5 bg-[#FEF2F2] rounded-2xl flex items-center justify-center gap-2 text-[#EF4444] text-sm font-semibold hover:bg-red-100 transition-colors"
+                        onclick="alert('Signing Out...')">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        Sign Out
+                    </button>
+                </div>
+
+                <p class="text-center text-[#CBD5E1] text-[10px] mt-4 mb-2">GrowthTree Finance v1.0.0</p>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='goals.html'">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='insights.html'">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='notifications.html'">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        2</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='profile.html'">
+                <div class="absolute -top-2 w-8 h-1 bg-[#22C55E] rounded-full left-1/2 -translate-x-1/2"></div>
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#0F172A]" stroke-width="2.5"></i>
+                <span class="text-[10px] text-[#0F172A] font-medium transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let monthlyIncome = 120000;
+
+        function formatCurrency(val) {
+            return val.toLocaleString('en-IN');
+        }
+
+        const menuSectionsData = [
+            {
+                title: 'Financial Settings',
+                items: [
+                    { id: 'income', icon: 'indian-rupee', label: 'Monthly Income', value: `₹${formatCurrency(monthlyIncome)}`, action: "editIncome()" },
+                    { id: 'risk', icon: 'shield', label: 'Risk Appetite', value: 'Moderate', action: "alert('Edit Risk Appetite')" },
+                    { id: 'expenses', icon: 'edit-3', label: 'Edit Expenses', value: '', action: "alert('Edit Expenses')" },
+                    { id: 'debts', icon: 'settings', label: 'Manage Debts & EMIs', value: '', action: "alert('Manage Debts & EMIs')" },
+                ],
+            },
+            {
+                title: 'App Settings',
+                items: [
+                    { id: 'notifs', icon: 'bell', label: 'Notification Preferences', value: 'On', action: "alert('Notifs')" },
+                    { id: 'theme', icon: 'palette', label: 'Appearance', value: 'Light', action: "alert('Theme')" },
+                ],
+            },
+            {
+                title: 'Support',
+                items: [
+                    { id: 'help', icon: 'help-circle', label: 'Help & FAQ', value: '', action: "alert('Help')" },
+                    { id: 'rate', icon: 'star', label: 'Rate the App', value: '', action: "alert('Rate')" },
+                ],
+            },
+        ];
+
+        function renderMenu() {
+            const container = document.getElementById('menu-sections');
+            container.innerHTML = ''; // clear
+
+            menuSectionsData.forEach((section, si) => {
+                let itemsHtml = '';
+                section.items.forEach((item, i) => {
+                    const valHtml = item.value ? `<span class="text-[#94A3B8] text-xs mr-1" id="val-${item.id}">${item.value}</span>` : '';
+                    itemsHtml += `
+                        <button
+                            class="w-full px-4 py-3.5 flex items-center gap-3 hover:bg-[#F8FAFC] transition-colors"
+                            onclick="${item.action}"
+                            style="opacity: 0; animation: fadeIn 0.4s forwards; animation-delay: ${si * 0.1 + i * 0.05}s;"
+                        >
+                            <div class="w-8 h-8 bg-[#F1F5F9] rounded-lg flex items-center justify-center">
+                                <i data-lucide="${item.icon}" class="w-4 h-4 text-[#64748B]"></i>
+                            </div>
+                            <span class="flex-1 text-left text-[#0F172A] text-sm">${item.label}</span>
+                            ${valHtml}
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-[#CBD5E1]"></i>
+                        </button>
+                    `;
+                });
+
+                const sectionHtml = `
+                    <div class="px-5 mt-5">
+                        <h3 class="text-[#64748B] text-xs mb-2 font-semibold">${section.title}</h3>
+                        <div class="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden divide-y divide-[#F1F5F9]">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', sectionHtml);
+            });
+
+            lucide.createIcons();
+        }
+
+        renderMenu();
+
+        // Income editing logic
+        const incomeContainer = document.getElementById('income-edit-container');
+        const incomeInput = document.getElementById('income-input');
+
+        function editIncome() {
+            incomeContainer.classList.remove('hidden');
+            incomeInput.focus();
+        }
+
+        function saveIncome() {
+            const val = parseInt(incomeInput.value);
+            if (val > 0) {
+                monthlyIncome = val;
+                const displayEl = document.getElementById('val-income');
+                if (displayEl) {
+                    displayEl.innerText = `₹${formatCurrency(monthlyIncome)}`;
+                }
+            }
+            incomeContainer.classList.add('hidden');
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        /* SVG Graph Styles */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .bar {
+            width: 12px;
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-5 pt-4 rounded-b-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="window.location.href='index.html'"
+                            class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hover:bg-[#334155] transition-colors">
+                            <i data-lucide="arrow-left" class="w-[18px] h-[18px] text-white"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-white text-lg font-bold">Monthly Progress</h1>
+                            <p class="text-[#94A3B8] text-xs">Your financial journey</p>
+                        </div>
+                    </div>
+
+                    <!-- Health Score Trend -->
+                    <div class="bg-[#1E293B] rounded-2xl p-4">
+                        <p class="text-[#94A3B8] text-xs mb-2">Health Score Trend</p>
+                        <div class="h-24 w-full relative">
+                            <!-- Line chart SVG -->
+                            <svg viewBox="0 0 100 100" preserveAspectRatio="none"
+                                class="w-full h-full overflow-visible">
+                                <polyline fill="none" stroke="#22C55E" stroke-width="2.5"
+                                    points="0,80 20,70 40,65 60,75 80,45 100,30"
+                                    style="stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawLine 1.5s forwards ease-out;" />
+                                <circle cx="0" cy="80" r="2" fill="#22C55E" />
+                                <circle cx="20" cy="70" r="2" fill="#22C55E" />
+                                <circle cx="40" cy="65" r="2" fill="#22C55E" />
+                                <circle cx="60" cy="75" r="2" fill="#22C55E" />
+                                <circle cx="80" cy="45" r="2" fill="#22C55E" />
+                                <circle cx="100" cy="30" r="2" fill="#22C55E" />
+                            </svg>
+                            <style>
+                                @keyframes drawLine {
+                                    to {
+                                        stroke-dashoffset: 0;
+                                    }
+                                }
+                            </style>
+                        </div>
+                        <div class="flex justify-between text-[#64748B] text-[9px] mt-1">
+                            <span>Sep</span>
+                            <span>Oct</span>
+                            <span>Nov</span>
+                            <span>Dec</span>
+                            <span>Jan</span>
+                            <span>Feb</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Income vs Expenses Chart -->
+                <div class="px-5 mt-5">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">Income vs Expenses</h3>
+                        <div class="h-40 chart-container" id="bar-chart-container">
+                            <!-- JS will populate -->
+                        </div>
+                        <div class="flex justify-between text-[#94A3B8] text-[9px] mt-2 px-2">
+                            <span>Sep</span>
+                            <span>Oct</span>
+                            <span>Nov</span>
+                            <span>Dec</span>
+                            <span>Jan</span>
+                            <span>Feb</span>
+                        </div>
+                        <div class="flex justify-center gap-4 mt-3">
+                            <div class="flex items-center gap-1">
+                                <div class="w-2.5 h-2.5 bg-[#22C55E] rounded-sm"></div>
+                                <span class="text-[#64748B] text-[10px]">Income</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <div class="w-2.5 h-2.5 bg-[#F59E0B] rounded-sm"></div>
+                                <span class="text-[#64748B] text-[10px]">Expenses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Timeline Cards -->
+                <div class="px-5 mt-5">
+                    <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">Month by Month</h3>
+                    <div class="relative">
+                        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-[#E2E8F0]"></div>
+                        <div class="space-y-3" id="timeline-list">
+                            <!-- timeline JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Goals')">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Insights')">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Alerts')">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Data
+        const historyData = [
+            { month: 'Sep', income: 100000, expenses: 85000, savings: 15000, debtPaid: 15000, healthScore: 62 },
+            { month: 'Oct', income: 100000, expenses: 80000, savings: 20000, debtPaid: 15000, healthScore: 65 },
+            { month: 'Nov', income: 100000, expenses: 75000, savings: 25000, debtPaid: 15000, healthScore: 68 },
+            { month: 'Dec', income: 120000, expenses: 90000, savings: 30000, debtPaid: 20000, healthScore: 64 },
+            { month: 'Jan', income: 100000, expenses: 65000, savings: 35000, debtPaid: 15000, healthScore: 70 },
+            { month: 'Feb', income: 100000, expenses: 60000, savings: 40000, debtPaid: 20000, healthScore: 74 },
+        ];
+
+        // Process Bar Chart
+        const barContainer = document.getElementById('bar-chart-container');
+        const maxVal = 120000;
+
+        historyData.forEach((item, i) => {
+            const incHeight = (item.income / maxVal) * 100;
+            const expHeight = (item.expenses / maxVal) * 100;
+
+            const group = document.createElement('div');
+            group.className = 'flex gap-1 items-end h-full px-1';
+
+            group.innerHTML = `
+                <div class="bar bg-[#22C55E]" style="height: 0%" data-h="${incHeight}%"></div>
+                <div class="bar bg-[#F59E0B]" style="height: 0%" data-h="${expHeight}%"></div>
+            `;
+            barContainer.appendChild(group);
+        });
+
+        setTimeout(() => {
+            document.querySelectorAll('.bar').forEach(b => {
+                b.style.height = b.getAttribute('data-h');
+            });
+        }, 300);
+
+        // Process Timeline List
+        const timelineList = document.getElementById('timeline-list');
+        const reversedHistory = [...historyData].reverse();
+
+        reversedHistory.forEach((month, index) => {
+            const savedRatio = month.savings / month.income;
+            const isGood = savedRatio > 0.25;
+            const icon = isGood ? 'trending-up' : 'trending-down';
+            const iconBg = isGood ? 'bg-[#22C55E]' : 'bg-[#F59E0B]';
+            const scoreBg = isGood ? 'bg-[#F0FDF4] text-[#22C55E]' : 'bg-[#FFFBEB] text-[#F59E0B]';
+
+            const html = `
+                <div class="flex gap-3 relative opacity-0 animate-slide-in" style="animation-delay: ${index * 0.1}s">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center z-10 shrink-0 ${iconBg}">
+                        <i data-lucide="${icon}" class="w-3.5 h-3.5 text-white"></i>
+                    </div>
+                    <div class="flex-1 bg-white rounded-xl border border-[#E2E8F0] p-3 shadow-sm">
+                        <div class="flex items-center justify-between mb-1">
+                            <p class="text-[#0F172A] text-sm font-semibold">${month.month}</p>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full ${scoreBg} font-medium">
+                                Score: ${month.healthScore}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mt-2">
+                            <div>
+                                <p class="text-[#94A3B8] text-[10px]">Saved</p>
+                                <p class="text-[#22C55E] text-xs font-semibold">₹${Math.round(month.savings / 1000)}K</p>
+                            </div>
+                            <div>
+                                <p class="text-[#94A3B8] text-[10px]">Spent</p>
+                                <p class="text-[#F59E0B] text-xs font-semibold">₹${Math.round(month.expenses / 1000)}K</p>
+                            </div>
+                            <div>
+                                <p class="text-[#94A3B8] text-[10px]">Debt Paid</p>
+                                <p class="text-[#0EA5E9] text-xs font-semibold">₹${Math.round(month.debtPaid / 1000)}K</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            timelineList.insertAdjacentHTML('beforeend', html);
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

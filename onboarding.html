@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutLeft {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            40% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .step-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0 24px;
+            /* px-6 */
+            padding-bottom: 128px;
+            /* pb-32 */
+            overflow-y: auto;
+            visibility: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-container.active {
+            visibility: visible;
+            animation: slideInRight 0.3s forwards;
+            z-index: 10;
+        }
+
+        .step-container.slide-out-left {
+            animation: slideOutLeft 0.3s forwards;
+            z-index: 5;
+        }
+
+        .step-container.active-back {
+            visibility: visible;
+            animation: slideInLeft 0.3s forwards;
+            z-index: 10;
+        }
+
+        .step-container.slide-out-right {
+            animation: slideOutRight 0.3s forwards;
+            z-index: 5;
+        }
+
+        .progress-bar-fill {
+            transition: width 0.4s ease-out;
+            width: 0%;
+        }
+
+        /* Goal Selection grid */
+        .goal-btn {
+            transition: all 0.2s ease;
+        }
+
+        .goal-btn.selected {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-color: #22C55E;
+        }
+
+        .goal-btn.selected p {
+            color: #22C55E;
+        }
+
+        /* Risk Selection */
+        .risk-btn {
+            transition: all 0.2s ease;
+        }
+
+        .risk-btn.selected {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-color: #22C55E;
+        }
+
+        input {
+            transition: border-color 0.2s;
+        }
+
+        .cta-btn {
+            transition: all 0.2s;
+        }
+
+        .cta-btn:not(:disabled):active {
+            transform: scale(0.97);
+        }
+
+        #analysis-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background-color: #0F172A;
+            z-index: 50;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 6px;
+            background: #1E293B;
+            border-radius: 9999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(to right, #22C55E, #10B981);
+            border-radius: 9999px;
+            width: 0%;
+            animation: progressFill 2.5s ease-in-out forwards;
+        }
+
+        @keyframes progressFill {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen bg-[#0F172A] relative flex flex-col shadow-2xl rounded-xl overflow-hidden">
+
+        <!-- Progress Header -->
+        <div class="px-6 pt-14 pb-4 z-20 relative bg-[#0F172A]" id="progress-header">
+            <div class="flex gap-2">
+                <div class="flex-1 h-1 rounded-full overflow-hidden bg-[#1E293B]">
+                    <div class="h-full bg-[#22C55E] progress-bar-fill" id="pb-0" style="width: 100%"></div>
+                </div>
+                <div class="flex-1 h-1 rounded-full overflow-hidden bg-[#1E293B]">
+                    <div class="h-full bg-[#22C55E] progress-bar-fill" id="pb-1"></div>
+                </div>
+                <div class="flex-1 h-1 rounded-full overflow-hidden bg-[#1E293B]">
+                    <div class="h-full bg-[#22C55E] progress-bar-fill" id="pb-2"></div>
+                </div>
+                <div class="flex-1 h-1 rounded-full overflow-hidden bg-[#1E293B]">
+                    <div class="h-full bg-[#22C55E] progress-bar-fill" id="pb-3"></div>
+                </div>
+            </div>
+            <div class="flex justify-between mt-3">
+                <button id="back-btn"
+                    class="flex items-center gap-1 text-[#94A3B8] text-sm opacity-0 pointer-events-none transition-opacity"
+                    onclick="prevStep()">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+                </button>
+                <span class="text-[#64748B] text-xs" id="step-indicator">1 of 4</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="flex-1 relative overflow-hidden" id="content-area">
+
+            <!-- Step 1: Name -->
+            <div class="step-container active pt-2" id="step-0">
+                <div class="mb-2" style="animation: popIn 0.5s ease-out 0.2s both;">
+                    <span class="text-4xl">🌱</span>
+                </div>
+                <h1 class="text-white text-2xl mb-2 font-bold">
+                    Let's plant your<br />
+                    <span class="text-[#22C55E]">Financial Growth Tree</span>
+                </h1>
+                <p class="text-[#94A3B8] text-sm mb-8">
+                    Your tree will grow as your finances improve. Start by telling us about yourself.
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[#94A3B8] text-xs mb-2 block">What should we call you?</label>
+                        <input type="text" id="name-input" placeholder="Enter your name"
+                            class="w-full bg-[#1E293B] text-white px-4 py-3.5 rounded-xl border border-[#334155] focus:border-[#22C55E] focus:outline-none placeholder:text-[#475569]"
+                            oninput="checkProceed()" />
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-center opacity-0" style="animation: fadeIn 0.5s forwards 0.5s;">
+                    <!-- Static Tree SVG (compact) -->
+                    <div class="relative w-[150px] h-[150px] mx-auto opacity-70">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <ellipse cx="50" cy="90" rx="20" ry="5" fill="#92400E" opacity="0.3" />
+                            <path d="M48,90 Q45,70 50,55 L52,55 Q55,70 52,90 Z" fill="#92400E" />
+                            <circle cx="50" cy="45" r="15" fill="#22C55E" opacity="0.6" />
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-center text-[#475569] text-xs mt-2 relative z-10">Your tree starts small — let's help it
+                    grow!</p>
+            </div>
+
+            <!-- Step 2: Income -->
+            <div class="step-container pt-2" id="step-1">
+                <div class="mb-2">
+                    <span class="text-4xl inline-block"
+                        style="animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)">💰</span>
+                </div>
+                <h1 class="text-white text-2xl mb-2 font-bold">
+                    Your Income &<br />
+                    <span class="text-[#22C55E]">Financial Roots</span>
+                </h1>
+                <p class="text-[#94A3B8] text-sm mb-8">
+                    Strong roots support a strong tree. Tell us about your monthly income.
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[#94A3B8] text-xs mb-2 block">Monthly Income (after tax)</label>
+                        <div class="relative">
+                            <i data-lucide="indian-rupee"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#64748B]"></i>
+                            <input type="number" id="income-input" placeholder="75,000"
+                                class="w-full bg-[#1E293B] text-white pl-10 pr-4 py-3.5 rounded-xl border border-[#334155] focus:border-[#22C55E] focus:outline-none placeholder:text-[#475569]"
+                                oninput="handleIncomeChange()" />
+                        </div>
+                    </div>
+
+                    <div id="ai-allocation"
+                        class="bg-[#1E293B]/50 rounded-xl p-4 border border-[#334155]/50 overflow-hidden"
+                        style="display: none; animation: slideInRight 0.3s forwards;">
+                        <p class="text-[#94A3B8] text-xs mb-2">AI Recommended Allocation</p>
+                        <div id="alloc-needs" class="flex items-center justify-between py-1.5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-[#0EA5E9]"></div><span
+                                    class="text-[#CBD5E1] text-xs">Needs (50%)</span>
+                            </div>
+                            <span class="text-white text-xs font-semibold" id="val-needs">₹0</span>
+                        </div>
+                        <div id="alloc-wants" class="flex items-center justify-between py-1.5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-[#F59E0B]"></div><span
+                                    class="text-[#CBD5E1] text-xs">Wants (30%)</span>
+                            </div>
+                            <span class="text-white text-xs font-semibold" id="val-wants">₹0</span>
+                        </div>
+                        <div id="alloc-savings" class="flex items-center justify-between py-1.5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-[#22C55E]"></div><span
+                                    class="text-[#CBD5E1] text-xs">Savings (20%)</span>
+                            </div>
+                            <span class="text-white text-xs font-semibold" id="val-savings">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Goals -->
+            <div class="step-container pt-2" id="step-2">
+                <div class="mb-2">
+                    <span class="text-4xl inline-block"
+                        style="animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)">🎯</span>
+                </div>
+                <h1 class="text-white text-2xl mb-2 font-bold">
+                    What branches should<br />
+                    <span class="text-[#22C55E]">your tree grow?</span>
+                </h1>
+                <p class="text-[#94A3B8] text-sm mb-6">
+                    Each goal becomes a branch on your Growth Tree. Select what matters to you.
+                </p>
+
+                <div class="grid grid-cols-2 gap-3" id="goals-grid">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Step 4: Risk -->
+            <div class="step-container pt-2" id="step-3">
+                <div class="mb-2">
+                    <span class="text-4xl inline-block">⚖️</span>
+                </div>
+                <h1 class="text-white text-2xl mb-2 font-bold">
+                    How fast should<br />
+                    <span class="text-[#22C55E]">your tree grow?</span>
+                </h1>
+                <p class="text-[#94A3B8] text-sm mb-8">
+                    Your risk appetite determines how we optimize your financial strategy.
+                </p>
+
+                <div class="space-y-3" id="risk-list">
+                    <!-- Injected via JS -->
+                </div>
+
+                <div class="mt-8 bg-[#1E293B]/50 rounded-xl p-4 border border-[#334155]/50 opacity-0"
+                    style="animation: fadeIn 0.5s forwards 0.5s;">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#22C55E]"></i>
+                        <span class="text-[#22C55E] text-xs font-semibold">AI Preview</span>
+                    </div>
+                    <p class="text-[#CBD5E1] text-xs" id="ai-preview-text">
+                        Balanced approach with SIP investments alongside debt repayment. Estimated growth: 12-15%
+                        annually.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0F172A] via-[#0F172A] to-transparent pt-12 z-20"
+            id="cta-container">
+            <button id="continue-btn" onclick="nextStep()" disabled
+                class="cta-btn w-full py-4 rounded-2xl flex items-center justify-center gap-2 transition-all bg-[#1E293B] text-[#475569] font-semibold">
+                <span id="btn-text">Continue</span>
+                <i data-lucide="arrow-right" class="w-[18px] h-[18px]" id="btn-icon"></i>
+            </button>
+        </div>
+
+        <!-- Analyzing Overlay -->
+        <div id="analysis-overlay" class="hidden">
+            <div style="animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                <!-- Better Tree -->
+                <div class="relative w-[180px] h-[180px] mx-auto">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <ellipse cx="50" cy="90" rx="35" ry="8" fill="#92400E" opacity="0.3" />
+                        <path d="M42,90 Q30,50 50,30 L55,30 Q65,50 58,90 Z" fill="#92400E" />
+                        <circle cx="30" cy="45" r="18" fill="#22C55E" opacity="0.8" />
+                        <circle cx="70" cy="40" r="15" fill="#22C55E" opacity="0.8" />
+                        <circle cx="50" cy="20" r="25" fill="#22C55E" opacity="0.9" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center" style="opacity: 0; animation: fadeIn 0.5s forwards 0.5s;">
+                <div class="flex items-center gap-2 justify-center mb-3">
+                    <div style="animation: spinSlow 2s linear infinite;">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-[#22C55E]"></i>
+                    </div>
+                    <h2 class="text-white text-xl font-semibold">AI Analyzing Your Finances</h2>
+                </div>
+
+                <p id="analysis-text" class="text-[#94A3B8] text-sm mt-3" style="min-height: 20px;">Mapping debt
+                    structure...</p>
+
+                <div class="mt-8 w-64 mx-auto">
+                    <div class="loading-bar">
+                        <div class="loading-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentStep = 0;
+        let selectedGoals = [];
+        let selectedRisk = 'moderate'; // conservative, moderate, aggressive
+
+        const goalOptions = [
+            { id: 'emergency', label: 'Emergency Fund', icon: '🛡️' },
+            { id: 'debt-free', label: 'Become Debt-Free', icon: '⚡' },
+            { id: 'home', label: 'Buy a Home', icon: '🏠' },
+            { id: 'travel', label: 'Travel Fund', icon: '✈️' },
+            { id: 'retire', label: 'Early Retirement', icon: '🏖️' },
+            { id: 'invest', label: 'Build Investments', icon: '📈' },
+            { id: 'education', label: 'Education Fund', icon: '🎓' },
+            { id: 'car', label: 'Buy a Car', icon: '🚗' },
+        ];
+
+        const riskOptions = [
+            { value: 'conservative', label: 'Conservative', icon: 'shield', desc: 'Safety first, steady growth', color: '#0EA5E9' },
+            { value: 'moderate', label: 'Balanced', icon: 'trending-up', desc: 'Mix of growth & stability', color: '#22C55E' },
+            { value: 'aggressive', label: 'Aggressive', icon: 'zap', desc: 'Maximum growth potential', color: '#F59E0B' },
+        ];
+
+        function formatCurrency(val) { return val.toLocaleString('en-IN'); }
+
+        // Render Goals
+        const goalsGrid = document.getElementById('goals-grid');
+        goalOptions.forEach((g, i) => {
+            const html = `
+                <button
+                    id="goal-${g.id}"
+                    class="goal-btn p-4 rounded-xl border-2 text-left bg-[#1E293B] border-[#334155] opacity-0"
+                    style="animation: slideInRight 0.3s forwards ${i * 0.05}s"
+                    onclick="toggleGoal('${g.id}')"
+                >
+                    <span class="text-2xl">${g.icon}</span>
+                    <p class="text-xs mt-2 text-[#CBD5E1] font-medium">${g.label}</p>
+                </button>
+            `;
+            goalsGrid.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Render Risk
+        const riskList = document.getElementById('risk-list');
+        riskOptions.forEach((r, i) => {
+            const isSel = r.value === selectedRisk;
+            const bgC = isSel ? 'bg-[#22C55E]/10' : 'bg-[#1E293B]';
+            const brC = isSel ? 'border-[#22C55E]' : 'border-[#334155]';
+
+            const html = `
+                <button
+                    id="risk-${r.value}"
+                    class="risk-btn w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 opacity-0 ${bgC} ${brC}"
+                    style="animation: slideInLeft 0.3s forwards ${i * 0.1}s"
+                    onclick="setRisk('${r.value}')"
+                >
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center p-2" style="background-color: ${r.color}20">
+                        <i data-lucide="${r.icon}" class="w-6 h-6" style="color: ${r.color}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-white text-sm font-semibold">${r.label}</p>
+                        <p class="text-[#94A3B8] text-xs">${r.desc}</p>
+                    </div>
+                    <div id="risk-check-${r.value}" class="w-6 h-6 bg-[#22C55E] rounded-full flex items-center justify-center ${isSel ? '' : 'hidden'}">
+                        <span class="text-white text-xs">✓</span>
+                    </div>
+                </button>
+            `;
+            riskList.insertAdjacentHTML('beforeend', html);
+        });
+
+        lucide.createIcons();
+
+        function toggleGoal(id) {
+            const btn = document.getElementById(`goal-${id}`);
+            const idx = selectedGoals.indexOf(id);
+            if (idx > -1) {
+                selectedGoals.splice(idx, 1);
+                btn.classList.remove('selected');
+                btn.classList.add('bg-[#1E293B]', 'border-[#334155]');
+            } else {
+                selectedGoals.push(id);
+                btn.classList.add('selected');
+                btn.classList.remove('bg-[#1E293B]', 'border-[#334155]');
+            }
+            checkProceed();
+        }
+
+        function setRisk(val) {
+            selectedRisk = val;
+            riskOptions.forEach(r => {
+                const btn = document.getElementById(`risk-${r.value}`);
+                const chk = document.getElementById(`risk-check-${r.value}`);
+                if (r.value === val) {
+                    btn.classList.add('border-[#22C55E]');
+                    btn.classList.remove('border-[#334155]', 'bg-[#1E293B]');
+                    btn.style.backgroundColor = 'rgba(34, 197, 94, 0.1)';
+                    chk.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-[#22C55E]');
+                    btn.classList.add('border-[#334155]', 'bg-[#1E293B]');
+                    btn.style.backgroundColor = '';
+                    chk.classList.add('hidden');
+                }
+            });
+
+            // Update Preview Text
+            const previewText = document.getElementById('ai-preview-text');
+            if (val === 'conservative') {
+                previewText.innerText = 'Focus on debt elimination and emergency fund building. Estimated growth: 8-10% annually.';
+            } else if (val === 'moderate') {
+                previewText.innerText = 'Balanced approach with SIP investments alongside debt repayment. Estimated growth: 12-15% annually.';
+            } else {
+                previewText.innerText = 'Aggressive debt payoff with high-growth equity allocation. Estimated growth: 18-22% annually.';
+            }
+        }
+
+        function handleIncomeChange() {
+            const incStr = document.getElementById('income-input').value;
+            const inc = parseInt(incStr);
+            const allocBox = document.getElementById('ai-allocation');
+
+            if (inc > 0) {
+                allocBox.style.display = 'block';
+                document.getElementById('val-needs').innerText = '₹' + formatCurrency(Math.round(inc * 0.5));
+                document.getElementById('val-wants').innerText = '₹' + formatCurrency(Math.round(inc * 0.3));
+                document.getElementById('val-savings').innerText = '₹' + formatCurrency(Math.round(inc * 0.2));
+            } else {
+                allocBox.style.display = 'none';
+            }
+            checkProceed();
+        }
+
+        function checkProceed() {
+            let can = false;
+            if (currentStep === 0) {
+                const name = document.getElementById('name-input').value;
+                can = name.trim().length > 0;
+            } else if (currentStep === 1) {
+                const inc = parseInt(document.getElementById('income-input').value);
+                can = inc > 0;
+            } else if (currentStep === 2) {
+                can = selectedGoals.length > 0;
+            } else if (currentStep === 3) {
+                can = true;
+            }
+
+            const btn = document.getElementById('continue-btn');
+            if (can) {
+                btn.removeAttribute('disabled');
+                btn.classList.remove('bg-[#1E293B]', 'text-[#475569]');
+                btn.classList.add('bg-[#22C55E]', 'text-white');
+            } else {
+                btn.setAttribute('disabled', 'true');
+                btn.classList.add('bg-[#1E293B]', 'text-[#475569]');
+                btn.classList.remove('bg-[#22C55E]', 'text-white');
+            }
+            return can;
+        }
+
+        function updateUI() {
+            // Steps
+            for (let i = 0; i < 4; i++) {
+                const el = document.getElementById(`step-${i}`);
+                if (i === currentStep) {
+                    // It will be animated via classes
+                } else {
+                    el.classList.remove('active', 'active-back', 'slide-out-left', 'slide-out-right');
+                }
+            }
+
+            // Progress Bars
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`pb-${i}`).style.width = i <= currentStep ? '100%' : '0%';
+            }
+
+            // Indicators & Buttons
+            document.getElementById('step-indicator').innerText = `${currentStep + 1} of 4`;
+
+            const backBtn = document.getElementById('back-btn');
+            if (currentStep > 0) {
+                backBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // CTA text
+            const ctaText = document.getElementById('btn-text');
+            const ctaIconContainer = document.getElementById('continue-btn');
+            if (currentStep === 3) {
+                ctaText.innerText = 'Generate My Financial Plan';
+                ctaIconContainer.innerHTML = `
+                    <i data-lucide="sparkles" class="w-[18px] h-[18px]"></i>
+                    <span id="btn-text">Generate My Financial Plan</span>
+                `;
+            } else {
+                ctaIconContainer.innerHTML = `
+                    <span id="btn-text">Continue</span>
+                    <i data-lucide="arrow-right" class="w-[18px] h-[18px]"></i>
+                `;
+            }
+            lucide.createIcons();
+
+            checkProceed();
+        }
+
+        function nextStep() {
+            if (!checkProceed()) return;
+
+            if (currentStep < 3) {
+                const currEl = document.getElementById(`step-${currentStep}`);
+                currEl.className = 'step-container slide-out-left';
+
+                currentStep++;
+
+                const nextEl = document.getElementById(`step-${currentStep}`);
+                nextEl.className = 'step-container active';
+
+                updateUI();
+            } else {
+                completeOnboarding();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                const currEl = document.getElementById(`step-${currentStep}`);
+                currEl.className = 'step-container slide-out-right';
+
+                currentStep--;
+
+                const prevEl = document.getElementById(`step-${currentStep}`);
+                prevEl.className = 'step-container active-back';
+
+                updateUI();
+            }
+        }
+
+        function completeOnboarding() {
+            // Show Analysis overlay
+            const ov = document.getElementById('analysis-overlay');
+            ov.style.display = 'flex';
+
+            // hide other stuff
+            document.getElementById('progress-header').style.display = 'none';
+            document.getElementById('content-area').style.display = 'none';
+            document.getElementById('cta-container').style.display = 'none';
+
+            const texts = ['Mapping debt structure...', 'Calculating optimal EMI paths...', 'Building your Growth Tree...', 'Finalizing Plan...'];
+            const textEl = document.getElementById('analysis-text');
+
+            let i = 0;
+            const intv = setInterval(() => {
+                i++;
+                if (i < texts.length) {
+                    textEl.innerText = texts[i];
+                } else {
+                    clearInterval(intv);
+                }
+            }, 800);
+
+            // Redirect automatically after approx 3s
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        }
+
+        // Init bounds
+        updateUI();
+
+    </script>
+</body>
+
+</html>

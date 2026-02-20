@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards & Milestones | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .progress-bar {
+            transition: width 0.8s ease-out;
+            width: 0%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-5 pt-4 rounded-b-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="window.location.href='index.html'"
+                            class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hover:bg-[#334155] transition-colors">
+                            <i data-lucide="arrow-left" class="w-[18px] h-[18px] text-white"></i>
+                        </button>
+                        <div class="flex-1">
+                            <h1 class="text-white text-lg font-bold">Rewards & Milestones</h1>
+                            <p class="text-[#94A3B8] text-xs">Celebrate your financial wins</p>
+                        </div>
+                    </div>
+
+                    <!-- Streak Card -->
+                    <div
+                        class="bg-gradient-to-r from-[#F59E0B]/20 to-[#EF4444]/20 rounded-2xl p-4 flex items-center gap-4">
+                        <div class="w-14 h-14 bg-[#F59E0B]/30 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="flame" class="w-7 h-7 text-[#F59E0B]"></i>
+                        </div>
+                        <div>
+                            <p class="text-white text-2xl font-bold">12 Months</p>
+                            <p class="text-[#94A3B8] text-xs">Savings Streak — Keep it up! 🔥</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Earned Badges -->
+                <div class="px-5 mt-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="trophy" class="w-4 h-4 text-[#F59E0B]"></i>
+                        <h3 class="text-[#0F172A] text-sm font-semibold">Earned Badges (4)</h3>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3" id="earned-badges">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+
+                <!-- Locked Badges -->
+                <div class="px-5 mt-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-[#94A3B8]"></i>
+                        <h3 class="text-[#64748B] text-sm font-semibold">Locked (2)</h3>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3" id="locked-badges">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+
+                <!-- Milestones Progress -->
+                <div class="px-5 mt-5">
+                    <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">Active Milestones</h3>
+                    <div class="space-y-3" id="milestones">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Goals')">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Insights')">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Alerts')">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Data
+        const earned = [
+            { id: '1', name: 'First Seed', icon: '🌱', description: 'Planted your first savings', earnedDate: 'Oct 2023', earned: true },
+            { id: '2', name: 'Debt Crusher', icon: '🔨', description: 'Paid off first loan', earnedDate: 'Dec 2023', earned: true },
+            { id: '3', name: 'Saver Pro', icon: '💰', description: 'Saved 20% for 3 months', earnedDate: 'Feb 2024', earned: true },
+            { id: '4', name: 'Green Thumb', icon: '🌿', description: 'Reached 70 Health Score', earnedDate: 'Mar 2024', earned: true },
+        ];
+
+        const locked = [
+            { id: '5', name: 'Mighty Oak', icon: '🌳', description: 'Net worth ₹15L', earnedDate: '', earned: false },
+            { id: '6', name: 'Zero Debt', icon: '🦅', description: 'Completely debt free', earnedDate: '', earned: false },
+        ];
+
+        const milestones = [
+            { label: 'First ₹5L Saved', target: 500000, current: 420000, color: '#22C55E' },
+            { label: 'Debt Below ₹2L', target: 200000, current: 150000, color: '#0EA5E9' },
+            { label: '80+ Health Score', target: 80, current: 72, color: '#8B5CF6' },
+            { label: '15-Month Streak', target: 15, current: 12, color: '#F59E0B' },
+        ];
+
+        // Populate Earned
+        const earnedContainer = document.getElementById('earned-badges');
+        earned.forEach((badge, i) => {
+            const html = `
+                <div class="bg-white rounded-2xl border-2 border-[#F59E0B]/30 p-3 text-center opacity-0 animate-scale-in cursor-pointer hover:scale-95 transition-transform" style="animation-delay: ${i * 0.1}s">
+                    <div class="text-3xl mb-1">${badge.icon}</div>
+                    <p class="text-[#0F172A] text-[10px] font-semibold">${badge.name}</p>
+                    <p class="text-[#94A3B8] text-[8px] mt-0.5">${badge.earnedDate}</p>
+                </div>
+            `;
+            earnedContainer.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Populate Locked
+        const lockedContainer = document.getElementById('locked-badges');
+        locked.forEach((badge, i) => {
+            const html = `
+                <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-3 text-center opacity-0" style="animation: fadeIn 0.5s forwards ${0.3 + i * 0.05}s; opacity: 0.6">
+                    <div class="text-3xl mb-1 grayscale">${badge.icon}</div>
+                    <p class="text-[#94A3B8] text-[10px] font-medium">${badge.name}</p>
+                    <p class="text-[#CBD5E1] text-[8px] mt-0.5">${badge.description}</p>
+                </div>
+            `;
+            lockedContainer.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Populate Milestones
+        const milesContainer = document.getElementById('milestones');
+        milestones.forEach((ms, i) => {
+            const pct = Math.min(100, (ms.current / ms.target) * 100);
+            const html = `
+                <div class="bg-white rounded-xl border border-[#E2E8F0] p-3 opacity-0 animate-slide-in" style="animation-delay: ${0.5 + i * 0.1}s">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-[#0F172A] text-xs font-semibold">${ms.label}</p>
+                        <span class="text-[10px] font-semibold" style="color: ${ms.color}">${pct.toFixed(0)}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-[#F1F5F9] rounded-full overflow-hidden">
+                        <div class="h-full rounded-full progress-bar" style="background-color: ${ms.color}" data-width="${pct}%"></div>
+                    </div>
+                </div>
+            `;
+            milesContainer.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Animate progress bars
+        setTimeout(() => {
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }, 1000);
+
+    </script>
+    <style>
+        @keyframes fadeIn {
+            to {
+                opacity: 0.6;
+            }
+        }
+    </style>
+</body>
+
+</html>

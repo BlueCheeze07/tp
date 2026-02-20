@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Analyzer | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .progress-bar {
+            transition: width 0.8s ease-out;
+            width: 0%;
+        }
+
+        /* SVG Ring Animation */
+        .ring-circle {
+            transition: stroke-dasharray 1.5s ease-out;
+            stroke-dasharray: 0, 100;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-6 pt-4 rounded-b-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="window.location.href='index.html'"
+                            class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hover:bg-[#334155] transition-colors">
+                            <i data-lucide="arrow-left" class="w-[18px] h-[18px] text-white"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-white text-lg font-bold">Cross-Portfolio Analyzer</h1>
+                            <p class="text-[#94A3B8] text-xs">Unified financial health</p>
+                        </div>
+                    </div>
+
+                    <!-- Health Ring -->
+                    <div class="flex items-center justify-center">
+                        <div class="relative w-32 h-32">
+                            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="#1E293B" stroke-width="2.5"></path>
+                                <path class="ring-circle" id="health-ring"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"></path>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <p class="text-white text-3xl font-bold animate-scale-in" style="animation-delay: 0.5s;"
+                                    id="health-score-val">
+                                    72
+                                </p>
+                                <p class="text-[#94A3B8] text-[10px]">Health Score</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Net Worth -->
+                <div class="px-5 mt-5">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-[#0F172A] text-sm font-semibold">Net Worth</h3>
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="trending-up" class="w-3 h-3 text-[#22C55E]"></i>
+                                <span class="text-[#22C55E] text-[10px] font-medium">+8.5%</span>
+                            </div>
+                        </div>
+                        <p class="text-2xl text-[#22C55E] font-bold" id="net-worth-val">
+                            ₹8,30,000
+                        </p>
+                        <p class="text-[#64748B] text-[10px] mt-1" id="net-worth-desc">
+                            Assets ₹12,50,000 − Liabilities ₹4,20,000
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Pie representation (Simplified using SVG for Vanilla JS) -->
+                <div class="px-5 mt-4">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <h3 class="text-[#0F172A] text-sm mb-2 font-semibold">Portfolio Breakdown</h3>
+                        <div class="flex items-center gap-4">
+                            <div class="w-28 h-28 relative">
+                                <!-- Simple static SVG pie for demonstration, a real lib might be better but this keeps it vanilla -->
+                                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90 rounded-full"
+                                    style="background: #E2E8F0;">
+                                    <circle r="25" cx="50" cy="50" fill="transparent" stroke="#22C55E" stroke-width="50"
+                                        stroke-dasharray="40 100"
+                                        class="hover:opacity-80 transition-opacity cursor-pointer"></circle>
+                                    <circle r="25" cx="50" cy="50" fill="transparent" stroke="#0EA5E9" stroke-width="50"
+                                        stroke-dasharray="35 100" stroke-dashoffset="-40"
+                                        class="hover:opacity-80 transition-opacity cursor-pointer"></circle>
+                                    <circle r="25" cx="50" cy="50" fill="transparent" stroke="#EF4444" stroke-width="50"
+                                        stroke-dasharray="25 100" stroke-dashoffset="-75"
+                                        class="hover:opacity-80 transition-opacity cursor-pointer"></circle>
+                                </svg>
+                                <div
+                                    class="absolute inset-0 rounded-full shadow-[inset_0_0_10px_rgba(0,0,0,0.1)] pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></div>
+                                        <span class="text-[#64748B] text-xs">Savings</span>
+                                    </div>
+                                    <span class="text-[#0F172A] text-xs font-semibold">₹500K</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-[#0EA5E9]"></div>
+                                        <span class="text-[#64748B] text-xs">Investments</span>
+                                    </div>
+                                    <span class="text-[#0F172A] text-xs font-semibold">₹750K</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></div>
+                                        <span class="text-[#64748B] text-xs">Debts</span>
+                                    </div>
+                                    <span class="text-[#0F172A] text-xs font-semibold">₹420K</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 bg-[#F8FAFC] rounded-xl p-3">
+                            <p class="text-[#64748B] text-[10px]">Assets-to-Debt Ratio</p>
+                            <p class="text-base text-[#22C55E] font-bold" id="ratio-val">
+                                2.98x
+                            </p>
+                            <p class="text-[#94A3B8] text-[10px]" id="ratio-desc">Assets exceed liabilities ✅</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score Breakdown -->
+                <div class="px-5 mt-4">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">Score Breakdown</h3>
+
+                        <div class="space-y-3" id="score-breakdown-container">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Goals')">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Insights')">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Alerts')">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Data processing simulation
+        const healthScore = 72;
+
+        // Setup ring animation
+        setTimeout(() => {
+            const ring = document.getElementById('health-ring');
+            ring.style.stroke = healthScore >= 70 ? '#22C55E' : healthScore >= 50 ? '#F59E0B' : '#EF4444';
+            ring.style.strokeDasharray = `${healthScore}, 100`;
+        }, 100);
+
+        // Breakdown scores
+        const scoreBreakdown = [
+            { label: 'Debt-to-Income', score: 65, weight: '30%', color: '#EF4444' },
+            { label: 'Savings Rate', score: 60, weight: '25%', color: '#22C55E' },
+            { label: 'Goal Progress', score: 80, weight: '25%', color: '#0EA5E9' },
+            { label: 'Budget Discipline', score: 45, weight: '20%', color: '#8B5CF6' }
+        ];
+
+        const breakdownContainer = document.getElementById('score-breakdown-container');
+
+        scoreBreakdown.forEach((item, index) => {
+            const html = `
+                <div class="opacity-0 animate-slide-in" transform="translateX(20px)" style="animation-delay: ${index * 0.1}s">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[#64748B] text-xs">${item.label} (${item.weight})</span>
+                        <span class="text-[#0F172A] text-xs font-semibold">${item.score}/100</span>
+                    </div>
+                    <div class="w-full h-2 bg-[#F1F5F9] rounded-full overflow-hidden">
+                        <div class="h-full rounded-full progress-bar" style="background-color: ${item.color}" data-width="${item.score}"></div>
+                    </div>
+                </div>
+            `;
+            breakdownContainer.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Animate bars
+        setTimeout(() => {
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width') + '%';
+            });
+        }, 300);
+
+    </script>
+</body>
+
+</html>

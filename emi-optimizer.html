@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Optimizer | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            /* Hides the slider so that custom slider can be made */
+            width: 100%;
+            /* Specific width is required for Firefox. */
+            background: transparent;
+            /* Otherwise white in Chrome */
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid currentColor;
+            cursor: pointer;
+            margin-top: -6px;
+            /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 9999px;
+        }
+
+        #tenure-slider::-webkit-slider-thumb {
+            border-color: #8B5CF6;
+        }
+
+        #extra-payment-slider::-webkit-slider-thumb {
+            border-color: #22C55E;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-6 pt-4 rounded-b-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="window.location.href='index.html'"
+                            class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hover:bg-[#334155] transition-colors">
+                            <i data-lucide="arrow-left" class="w-[18px] h-[18px] text-white"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-white text-lg font-bold">Smart EMI Optimizer</h1>
+                            <p class="text-[#94A3B8] text-xs">Tenure vs Interest calculator</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <div class="flex-1 bg-[#1E293B] rounded-xl p-3 text-center">
+                            <p class="text-[#64748B] text-[10px]">Total EMIs</p>
+                            <p class="text-white text-lg font-bold">₹35,200</p>
+                        </div>
+                        <div class="flex-1 bg-[#1E293B] rounded-xl p-3 text-center">
+                            <p class="text-[#64748B] text-[10px]">Active Loans</p>
+                            <p class="text-white text-lg font-bold">3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMI Selector -->
+                <div class="px-5 mt-5">
+                    <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">Select Loan to Optimize</h3>
+                    <div class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide" id="loan-selector">
+                        <button
+                            class="shrink-0 px-4 py-2.5 rounded-xl border-2 border-[#8B5CF6] bg-[#F5F3FF] text-left transition-colors"
+                            onclick="selectLoan(0, this)">
+                            <p class="text-[#0F172A] text-xs font-semibold">Home Loan</p>
+                            <p class="text-[#64748B] text-[10px]">₹25,000/mo</p>
+                        </button>
+                        <button
+                            class="shrink-0 px-4 py-2.5 rounded-xl border-2 border-[#E2E8F0] bg-white text-left transition-colors"
+                            onclick="selectLoan(1, this)">
+                            <p class="text-[#0F172A] text-xs font-semibold">Car Loan</p>
+                            <p class="text-[#64748B] text-[10px]">₹6,500/mo</p>
+                        </button>
+                        <button
+                            class="shrink-0 px-4 py-2.5 rounded-xl border-2 border-[#E2E8F0] bg-white text-left transition-colors"
+                            onclick="selectLoan(2, this)">
+                            <p class="text-[#0F172A] text-xs font-semibold">Personal Loan</p>
+                            <p class="text-[#64748B] text-[10px]">₹3,700/mo</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Current Details -->
+                <div class="px-5 mt-5">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#8B5CF6]"></i>
+                            <h3 class="text-[#0F172A] text-sm font-semibold">Current Details</h3>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-[#F8FAFC] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <i data-lucide="indian-rupee" class="w-3 h-3 text-[#0F172A]"></i>
+                                    <span class="text-[#64748B] text-[10px]">EMI Amount</span>
+                                </div>
+                                <p class="text-[#0F172A] text-sm font-semibold" id="detail-emi">₹25,000</p>
+                            </div>
+                            <div class="bg-[#F8FAFC] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <i data-lucide="clock" class="w-3 h-3 text-[#8B5CF6]"></i>
+                                    <span class="text-[#64748B] text-[10px]">Remaining</span>
+                                </div>
+                                <p class="text-[#0F172A] text-sm font-semibold" id="detail-tenure">120 months</p>
+                            </div>
+                            <div class="bg-[#F8FAFC] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <i data-lucide="percent" class="w-3 h-3 text-[#F59E0B]"></i>
+                                    <span class="text-[#64748B] text-[10px]">Interest Rate</span>
+                                </div>
+                                <p class="text-[#0F172A] text-sm font-semibold" id="detail-rate">8.5%</p>
+                            </div>
+                            <div class="bg-[#F8FAFC] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <i data-lucide="trending-down" class="w-3 h-3 text-[#0EA5E9]"></i>
+                                    <span class="text-[#64748B] text-[10px]">Principal Left</span>
+                                </div>
+                                <p class="text-[#0F172A] text-sm font-semibold" id="detail-principal">₹20,15,400</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tenure Slider -->
+                <div class="px-5 mt-5">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <h3 class="text-[#0F172A] text-sm mb-1 font-semibold">
+                            Adjust Tenure
+                        </h3>
+                        <p class="text-[#64748B] text-[10px] mb-4">Slide to see how tenure affects your EMI</p>
+
+                        <div class="relative">
+                            <input type="range" id="tenure-slider" min="-60" max="60" value="0"
+                                class="w-full text-[#8B5CF6]" oninput="updateTenure(this.value)" />
+                            <div class="flex justify-between mt-2">
+                                <span class="text-[#64748B] text-[10px]" id="tenure-min">-60 mo</span>
+                                <span class="text-[#8B5CF6] text-[10px] font-semibold" id="tenure-val">
+                                    0 months
+                                </span>
+                                <span class="text-[#64748B] text-[10px]" id="tenure-max">+60 mo</span>
+                            </div>
+                        </div>
+
+                        <!-- Result -->
+                        <div class="mt-4 grid grid-cols-2 gap-3 transition-colors" id="tenure-result-box">
+                            <div class="rounded-xl p-3 bg-[#F8FAFC]" id="tenure-box-1">
+                                <p class="text-[#64748B] text-[10px]">New EMI</p>
+                                <p class="text-[#0F172A] text-lg font-bold" id="new-emi-val">
+                                    ₹25,000
+                                </p>
+                                <p class="text-[10px] text-[#0F172A] font-medium" id="new-emi-diff">
+                                    No change
+                                </p>
+                            </div>
+                            <div class="rounded-xl p-3 bg-[#F8FAFC]" id="tenure-box-2">
+                                <p class="text-[#64748B] text-[10px]">Interest Impact</p>
+                                <p class="text-lg text-[#0F172A] font-bold" id="interest-impact">
+                                    ₹0
+                                </p>
+                                <p class="text-[#64748B] text-[10px]" id="interest-impact-desc">
+                                    Over tenure
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra Payment -->
+                <div class="px-5 mt-4">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <h3 class="text-[#0F172A] text-sm mb-1 font-semibold">
+                            Extra Monthly Payment
+                        </h3>
+                        <p class="text-[#64748B] text-[10px] mb-4">Add extra to reduce tenure faster</p>
+
+                        <input type="range" id="extra-payment-slider" min="0" max="25000" step="500" value="0"
+                            class="w-full text-[#22C55E]" oninput="updateExtraPayment(this.value)" />
+                        <div class="flex justify-between mt-2">
+                            <span class="text-[#64748B] text-[10px]">₹0</span>
+                            <span class="text-[#22C55E] text-xs font-semibold" id="extra-payment-val">+₹0</span>
+                            <span class="text-[#64748B] text-[10px]" id="extra-payment-max">₹25,000</span>
+                        </div>
+
+                        <div id="extra-payment-impact"
+                            class="hidden mt-4 bg-gradient-to-r from-[#F0FDF4] to-[#ECFDF5] rounded-xl p-3 border border-[#22C55E]/20">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="sparkles" class="w-3 h-3 text-[#22C55E]"></i>
+                                <span class="text-[#22C55E] text-[10px] font-semibold">Impact Analysis</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <p class="text-[#64748B] text-[10px]">Months Saved</p>
+                                    <p class="text-[#22C55E] text-lg font-bold" id="months-saved">0</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#64748B] text-[10px]">Interest Saved</p>
+                                    <p class="text-[#22C55E] text-lg font-bold" id="extra-interest-saved">
+                                        ₹0
+                                    </p>
+                                </div>
+                            </div>
+                            <p class="text-[#0F172A] text-xs mt-2" id="tree-growth">
+                                🌿 Your tree will grow 0 extra leaves!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Goals')">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Insights')">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Alerts')">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Data
+        const loans = [
+            { id: 0, name: 'Home Loan', amount: 25000, tenure: 120, rate: 8.5, principal: 2015400 },
+            { id: 1, name: 'Car Loan', amount: 6500, tenure: 30, rate: 10.5, principal: 168000 },
+            { id: 2, name: 'Personal Loan', amount: 3700, tenure: 18, rate: 14.0, principal: 58000 }
+        ];
+
+        let currentLoan = loans[0];
+        let tenAdjust = 0;
+        let extPayment = 0;
+
+        function formatCurrency(val) {
+            return val.toLocaleString('en-IN');
+        }
+
+        function calculateEMI(principal, rate, tenure) {
+            const monthlyRate = rate / 100 / 12;
+            if (monthlyRate === 0) return principal / tenure;
+            return (principal * monthlyRate * Math.pow(1 + monthlyRate, tenure)) / (Math.pow(1 + monthlyRate, tenure) - 1);
+        }
+
+        function selectLoan(index, btnEl) {
+            // Update buttons
+            const buttons = document.getElementById('loan-selector').children;
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].className = 'shrink-0 px-4 py-2.5 rounded-xl border-2 border-[#E2E8F0] bg-white text-left transition-colors';
+            }
+            btnEl.className = 'shrink-0 px-4 py-2.5 rounded-xl border-2 border-[#8B5CF6] bg-[#F5F3FF] text-left transition-colors';
+
+            currentLoan = loans[index];
+
+            // Update details UI
+            document.getElementById('detail-emi').innerText = '₹' + formatCurrency(currentLoan.amount);
+            document.getElementById('detail-tenure').innerText = currentLoan.tenure + ' months';
+            document.getElementById('detail-rate').innerText = currentLoan.rate + '%';
+            document.getElementById('detail-principal').innerText = '₹' + formatCurrency(currentLoan.principal);
+
+            // Update tenure slider constraints
+            const tenSlider = document.getElementById('tenure-slider');
+            const maxAdjust = Math.floor(currentLoan.tenure * 0.5);
+            tenSlider.min = -maxAdjust;
+            tenSlider.max = maxAdjust;
+            tenSlider.value = 0;
+            document.getElementById('tenure-min').innerText = '-' + maxAdjust + ' mo';
+            document.getElementById('tenure-max').innerText = '+' + maxAdjust + ' mo';
+            updateTenure(0);
+
+            // Update extra payment constraints
+            const exSlider = document.getElementById('extra-payment-slider');
+            exSlider.max = Math.floor(currentLoan.amount);
+            exSlider.value = 0;
+            document.getElementById('extra-payment-max').innerText = '₹' + formatCurrency(currentLoan.amount);
+            updateExtraPayment(0);
+        }
+
+        function updateTenure(val) {
+            val = parseInt(val);
+            tenAdjust = val;
+
+            const sign = val > 0 ? '+' : '';
+            document.getElementById('tenure-val').innerText = sign + val + ' months';
+
+            const adjustedTenure = Math.max(6, currentLoan.tenure + val);
+            const adjustedEMI = calculateEMI(currentLoan.principal, currentLoan.rate, adjustedTenure);
+
+            const originalTotalInterest = (currentLoan.amount * currentLoan.tenure) - currentLoan.principal;
+            const adjustedTotalInterest = (adjustedEMI * adjustedTenure) - currentLoan.principal;
+            const interestSaved = originalTotalInterest - adjustedTotalInterest;
+
+            // UI updates
+            document.getElementById('new-emi-val').innerText = '₹' + formatCurrency(Math.round(adjustedEMI));
+
+            const emiDiff = adjustedEMI - currentLoan.amount;
+            const emiDiffAbs = Math.abs(Math.round(emiDiff));
+            const diffEl = document.getElementById('new-emi-diff');
+            if (emiDiff < -1) {
+                diffEl.innerText = '↓ ₹' + formatCurrency(emiDiffAbs) + '/mo';
+                diffEl.className = 'text-[10px] text-[#22C55E] font-semibold';
+                document.getElementById('tenure-box-1').style.backgroundColor = '#F0FDF4';
+            } else if (emiDiff > 1) {
+                diffEl.innerText = '↑ ₹' + formatCurrency(emiDiffAbs) + '/mo';
+                diffEl.className = 'text-[10px] text-[#EF4444] font-semibold';
+                document.getElementById('tenure-box-1').style.backgroundColor = '#FEF2F2';
+            } else {
+                diffEl.innerText = 'No change';
+                diffEl.className = 'text-[10px] text-[#0F172A] font-medium';
+                document.getElementById('tenure-box-1').style.backgroundColor = '#F8FAFC';
+            }
+
+            const impactEl = document.getElementById('interest-impact');
+            const impactDesc = document.getElementById('interest-impact-desc');
+            const box2 = document.getElementById('tenure-box-2');
+            if (interestSaved > 100) {
+                impactEl.innerText = '-₹' + (interestSaved / 1000).toFixed(1) + 'K';
+                impactEl.className = 'text-lg text-[#22C55E] font-bold';
+                impactDesc.innerText = 'Saved';
+                box2.style.backgroundColor = '#F0FDF4';
+            } else if (interestSaved < -100) {
+                impactEl.innerText = '+₹' + (Math.abs(interestSaved) / 1000).toFixed(1) + 'K';
+                impactEl.className = 'text-lg text-[#EF4444] font-bold';
+                impactDesc.innerText = 'Extra cost';
+                box2.style.backgroundColor = '#FEF2F2';
+            } else {
+                impactEl.innerText = '₹0';
+                impactEl.className = 'text-lg text-[#0F172A] font-bold';
+                impactDesc.innerText = 'Over tenure';
+                box2.style.backgroundColor = '#F8FAFC';
+            }
+
+            updateSliderTrack('tenure-slider', '#8B5CF6');
+        }
+
+        function updateExtraPayment(val) {
+            val = parseInt(val);
+            extPayment = val;
+
+            document.getElementById('extra-payment-val').innerText = '+₹' + formatCurrency(val);
+
+            const impactBox = document.getElementById('extra-payment-impact');
+            if (val === 0) {
+                impactBox.classList.add('hidden');
+            } else {
+                impactBox.classList.remove('hidden');
+
+                const withExtraPayment = currentLoan.amount + val;
+                const monthlyRate = currentLoan.rate / 100 / 12;
+
+                const reducedTenure = Math.ceil(-Math.log(1 - (currentLoan.principal * monthlyRate) / withExtraPayment) / Math.log(1 + monthlyRate));
+
+                const monthsSaved = Math.max(0, currentLoan.tenure - reducedTenure);
+                const interestSaved = val * monthsSaved * 0.4; // rough approximation for purely visual purposes
+
+                document.getElementById('months-saved').innerText = monthsSaved;
+                document.getElementById('extra-interest-saved').innerText = '₹' + (interestSaved / 1000).toFixed(1) + 'K';
+                document.getElementById('tree-growth').innerText = `🌿 Your tree will grow ${Math.round(val / 1000)} extra leaves!`;
+            }
+
+            updateSliderTrack('extra-payment-slider', '#22C55E');
+        }
+
+        function updateSliderTrack(id, color) {
+            const slider = document.getElementById(id);
+            const min = parseFloat(slider.min) || 0;
+            const max = parseFloat(slider.max) || 100;
+            const val = parseFloat(slider.value);
+            const percentage = ((val - min) / (max - min)) * 100;
+            slider.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${percentage}%, #E2E8F0 ${percentage}%, #E2E8F0 100%)`;
+        }
+
+        // Initialize sliders
+        updateSliderTrack('tenure-slider', '#8B5CF6');
+        updateSliderTrack('extra-payment-slider', '#22C55E');
+    </script>
+</body>
+
+</html>

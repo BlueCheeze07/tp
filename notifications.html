@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 0.7;
+                /* Match earlier opacity */
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in"
+            style="animation-name: fadeIn; animation-duration: 0.4s; opacity: 1;">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-5 pt-4 rounded-b-3xl">
+                    <div class="flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <h1 class="text-white text-lg font-bold">Notifications</h1>
+                            <p class="text-[#94A3B8] text-xs">Risk alerts & updates</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-[#EF4444]/20 px-3 py-1.5 rounded-full"
+                            id="unread-pill">
+                            <i data-lucide="bell" class="w-3 h-3 text-[#EF4444]"></i>
+                            <span class="text-[#EF4444] text-[10px] font-semibold" id="unread-count-text">2
+                                unread</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unread -->
+                <div class="px-5 mt-5" id="unread-section">
+                    <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">New</h3>
+                    <div class="space-y-2" id="unread-list">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+
+                <!-- Read -->
+                <div class="px-5 mt-5" id="read-section">
+                    <h3 class="text-[#64748B] text-sm mb-3 font-semibold">Earlier</h3>
+                    <div class="space-y-2" id="read-list">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='goals.html'">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='insights.html'">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='notifications.html'">
+                <div class="relative">
+                    <div class="absolute -top-2 w-8 h-1 bg-[#22C55E] rounded-full left-1/2 -translate-x-1/2"></div>
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#0F172A]" stroke-width="2.5"></i>
+                    <div class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold"
+                        id="bottom-nav-badge">2</div>
+                </div>
+                <span class="text-[10px] text-[#0F172A] font-semibold transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Data mimicking global state
+        let notifications = [
+            {
+                id: '1',
+                type: 'danger',
+                title: 'High Risk Alert: Overspending',
+                message: 'You have exceeded your "Dining Out" budget by ₹2,500. This could delay your Emergency Fund goal.',
+                timestamp: new Date(Date.now() - 1000 * 60 * 30).toISOString(), // 30 mins ago
+                read: false,
+            },
+            {
+                id: '2',
+                type: 'warning',
+                title: 'Upcoming EMI',
+                message: 'Your personal loan EMI of ₹12,500 is due in 3 days. Ensure sufficient balance.',
+                timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(), // 2 hours ago
+                read: false,
+            },
+            {
+                id: '3',
+                type: 'success',
+                title: 'Goal Milestone Reached!',
+                message: 'You\'ve saved 50% of your Emergency Fund target. Keep it up!',
+                timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(), // 2 days ago
+                read: true,
+            },
+            {
+                id: '4',
+                type: 'info',
+                title: 'Monthly Summary Ready',
+                message: 'Your financial report for last month is now available for review.',
+                timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(), // 5 days ago
+                read: true,
+            },
+        ];
+
+        const iconMap = {
+            success: { icon: 'check-circle', color: '#22C55E', bg: '#F0FDF4' },
+            warning: { icon: 'alert-triangle', color: '#F59E0B', bg: '#FFFBEB' },
+            danger: { icon: 'alert-octagon', color: '#EF4444', bg: '#FEF2F2' },
+            info: { icon: 'info', color: '#0EA5E9', bg: '#F0F9FF' },
+        };
+
+        function formatTime(ts) {
+            const diff = Date.now() - new Date(ts).getTime();
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            if (hours < 1) return 'Just now';
+            if (hours < 24) return `${hours}h ago`;
+            return `${Math.floor(hours / 24)}d ago`;
+        }
+
+        function markRead(id) {
+            const index = notifications.findIndex(n => n.id === id);
+            if (index !== -1) {
+                notifications[index].read = true;
+                render();
+            }
+        }
+
+        function render() {
+            const unread = notifications.filter(n => !n.read);
+            const read = notifications.filter(n => n.read);
+
+            const unreadList = document.getElementById('unread-list');
+            const readList = document.getElementById('read-list');
+            const unreadSec = document.getElementById('unread-section');
+            const readSec = document.getElementById('read-section');
+            const unreadPill = document.getElementById('unread-pill');
+            const unreadText = document.getElementById('unread-count-text');
+            const navBadge = document.getElementById('bottom-nav-badge');
+
+            unreadList.innerHTML = '';
+            readList.innerHTML = '';
+
+            // Update Header & Badge
+            if (unread.length > 0) {
+                unreadPill.classList.remove('hidden');
+                unreadText.innerText = `${unread.length} unread`;
+                navBadge.innerText = unread.length;
+                navBadge.classList.remove('hidden');
+            } else {
+                unreadPill.classList.add('hidden');
+                navBadge.classList.add('hidden');
+            }
+
+            // Unread
+            if (unread.length > 0) {
+                unreadSec.classList.remove('hidden');
+                unread.forEach((n, i) => {
+                    const config = iconMap[n.type];
+                    const html = `
+                        <button
+                            class="w-full bg-white rounded-2xl border-2 border-[#E2E8F0] p-4 flex items-start gap-3 text-left relative overflow-hidden animate-slide-in hover:bg-gray-50 transition-colors"
+                            style="animation-delay: ${i * 0.08}s; opacity: 0;"
+                            onclick="markRead('${n.id}')"
+                        >
+                            <div class="absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl" style="background-color: ${config.color}"></div>
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${config.bg}">
+                                <i data-lucide="${config.icon}" class="w-[18px] h-[18px]" style="color: ${config.color}"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <p class="text-[#0F172A] text-sm truncate font-semibold">${n.title}</p>
+                                    <div class="w-2 h-2 bg-[#22C55E] rounded-full shrink-0"></div>
+                                </div>
+                                <p class="text-[#64748B] text-xs mt-0.5 line-clamp-2">${n.message}</p>
+                                <p class="text-[#94A3B8] text-[10px] mt-1">${formatTime(n.timestamp)}</p>
+                            </div>
+                        </button>
+                    `;
+                    unreadList.insertAdjacentHTML('beforeend', html);
+                });
+            } else {
+                unreadSec.classList.add('hidden');
+            }
+
+            // Read
+            if (read.length > 0) {
+                readSec.classList.remove('hidden');
+                read.forEach((n, i) => {
+                    const config = iconMap[n.type];
+                    const html = `
+                        <div
+                            class="bg-white rounded-2xl border border-[#E2E8F0] p-4 flex items-start gap-3 opacity-0"
+                            style="animation: fadeIn 0.4s forwards; animation-delay: ${0.1 + i * 0.05}s;"
+                        >
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${config.bg}">
+                                <i data-lucide="${config.icon}" class="w-[18px] h-[18px]" style="color: ${config.color}"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[#0F172A] text-sm truncate font-medium">${n.title}</p>
+                                <p class="text-[#94A3B8] text-xs mt-0.5 line-clamp-1">${n.message}</p>
+                                <p class="text-[#CBD5E1] text-[10px] mt-1">${formatTime(n.timestamp)}</p>
+                            </div>
+                        </div>
+                    `;
+                    readList.insertAdjacentHTML('beforeend', html);
+                });
+            } else {
+                readSec.classList.add('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        // Initial render
+        render();
+
+    </script>
+</body>
+
+</html>

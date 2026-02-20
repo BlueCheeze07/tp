@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insights | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        /* Accordion transition for max height */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .accordion-content.expanded {
+            max-height: 500px;
+            /* Arbitrary large value */
+            opacity: 1;
+        }
+
+        .chevron {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .chevron.expanded {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-5 pt-4 rounded-b-3xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <button onclick="window.location.href='index.html'"
+                                class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hover:bg-[#334155] transition-colors">
+                                <i data-lucide="arrow-left" class="w-[18px] h-[18px] text-white"></i>
+                            </button>
+                            <div>
+                                <h1 class="text-white text-lg font-bold">AI Insights</h1>
+                                <p class="text-[#94A3B8] text-xs">Personalized recommendations</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-[#22C55E]/20 px-3 py-1.5 rounded-full">
+                            <i data-lucide="sparkles" class="w-3 h-3 text-[#22C55E]"></i>
+                            <span class="text-[#22C55E] text-[10px] font-semibold">5 new</span>
+                        </div>
+                    </div>
+
+                    <!-- Summary Stats -->
+                    <div class="flex gap-2">
+                        <div class="flex-1 bg-[#1E293B] rounded-xl p-3 text-center">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-[#22C55E] mx-auto"></i>
+                            <p class="text-white text-sm mt-1 font-semibold">1</p>
+                            <p class="text-[#64748B] text-[10px]">Opportunities</p>
+                        </div>
+                        <div class="flex-1 bg-[#1E293B] rounded-xl p-3 text-center">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-[#F59E0B] mx-auto"></i>
+                            <p class="text-white text-sm mt-1 font-semibold">1</p>
+                            <p class="text-[#64748B] text-[10px]">Warnings</p>
+                        </div>
+                        <div class="flex-1 bg-[#1E293B] rounded-xl p-3 text-center">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-[#0EA5E9] mx-auto"></i>
+                            <p class="text-white text-sm mt-1 font-semibold">2</p>
+                            <p class="text-[#64748B] text-[10px]">Actions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insight Cards -->
+                <div class="px-5 mt-5 space-y-3" id="insights-container">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='goals.html'">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='insights.html'">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#0F172A]" stroke-width="2.5"></i>
+                <span class="text-[10px] text-[#0F172A] font-semibold transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Alerts')">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Data
+        const insights = [
+            {
+                id: 'i1', type: 'action',
+                title: 'Credit Card Debt Costing You ₹2,550/mo',
+                summary: 'Your highest-interest debt is draining your growth potential',
+                detail: 'At 36% APR, your ₹85,000 credit card balance generates ₹2,550 in monthly interest alone. By prioritizing this debt, you could redirect that money to your Emergency Fund and complete it 4 months faster. Consider a balance transfer to a 12% personal loan.',
+                impact: 'Tree grows 2 new branches within 3 months',
+                icon: '🔥', color: '#EF4444', bgColor: '#FEF2F2',
+            },
+            {
+                id: 'i2', type: 'opportunity',
+                title: 'Savings Rate at 25% — Room to Grow',
+                summary: 'You\'re saving, but there\'s untapped potential',
+                detail: `Your current savings rate is 25.0%. By reducing discretionary spending by 10% (roughly ₹3,600/month), you could hit the recommended 30% rate. This would accelerate all your goals by approximately 6 months.`,
+                impact: 'Health score jumps from 72 to ~84',
+                icon: '📈', color: '#22C55E', bgColor: '#F0FDF4',
+            },
+            {
+                id: 'i3', type: 'warning',
+                title: 'Shopping Budget Consistently Exceeded',
+                summary: 'Pattern detected: 3 months of overspending in this category',
+                detail: 'Your shopping expenses have exceeded budget for 3 consecutive months. This pattern is causing your tree to lose leaves each month. Consider the 48-hour rule: wait 48 hours before any purchase over ₹2,000. This alone could save ₹4,000-6,000/month.',
+                impact: 'Prevents tree health from dropping further',
+                icon: '⚠️', color: '#F59E0B', bgColor: '#FFFBEB',
+            },
+            {
+                id: 'i4', type: 'milestone',
+                title: '5-Month Savings Streak! 🎉',
+                summary: 'Consistency is building your financial strength',
+                detail: 'You\'ve maintained your savings commitment for 5 consecutive months. This consistency has added 10 bonus points to your tree health and earned you the "Streak Master" badge. Keep it up for 3 more months to unlock the "Financial Warrior" badge!',
+                impact: 'Tree is glowing with health — keep the momentum!',
+                icon: '🏆', color: '#8B5CF6', bgColor: '#F5F3FF',
+            },
+            {
+                id: 'i5', type: 'action',
+                title: 'Home Loan Prepayment Opportunity',
+                summary: 'Your surplus could accelerate debt freedom',
+                detail: `With a monthly surplus of ₹18,000, directing even ₹5,000/month as prepayment on your home loan could reduce your tenure by 48 months and save ₹8.2L in total interest. This is equivalent to buying a small car with the money saved!`,
+                impact: 'Trunk thickens significantly — major financial milestone',
+                icon: '🏠', color: '#0EA5E9', bgColor: '#F0F9FF',
+            },
+        ];
+
+        const container = document.getElementById('insights-container');
+
+        insights.forEach((insight, i) => {
+            const html = `
+                <div class="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden opacity-0 animate-slide-in" style="animation-delay: ${i * 0.08}s">
+                    <button
+                        class="w-full p-4 flex items-start gap-3 text-left hover:bg-[#F8FAFC] transition-colors"
+                        onclick="toggleAccordion('${insight.id}')"
+                    >
+                        <div
+                            class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
+                            style="background-color: ${insight.bgColor}"
+                        >
+                            ${insight.icon}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[#0F172A] text-sm font-semibold">${insight.title}</p>
+                            <p class="text-[#64748B] text-xs mt-0.5 line-clamp-2">${insight.summary}</p>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-[#94A3B8] shrink-0 mt-1 chevron" id="icon-${insight.id}"></i>
+                    </button>
+
+                    <div class="accordion-content" id="content-${insight.id}">
+                        <div class="px-4 pb-4 border-t border-[#F1F5F9]">
+                            <p class="text-[#475569] text-xs mt-3 leading-relaxed">${insight.detail}</p>
+                            <div class="mt-3 rounded-xl p-3" style="background-color: ${insight.bgColor}">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-lg">🌳</span>
+                                    <div>
+                                        <p class="text-[10px] text-[#64748B]">Tree Impact</p>
+                                        <p class="text-xs font-semibold" style="color: ${insight.color}">${insight.impact}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full mt-3 py-2.5 rounded-xl text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+                                style="background-color: ${insight.color}"
+                                onclick="window.location.href='simulator.html'"
+                            >
+                                Simulate This Change →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Accordion Logic
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                icon.classList.remove('expanded');
+            } else {
+                // Close others (optional, matching original react behavior usually if intended)
+                // document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('expanded'));
+                // document.querySelectorAll('.chevron').forEach(el => el.classList.remove('expanded'));
+
+                content.classList.add('expanded');
+                icon.classList.add('expanded');
+            }
+        }
+    </script>
+</body>
+
+</html>

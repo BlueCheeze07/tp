@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scenario Simulator | AI-Driven Finance App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid currentColor;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 9999px;
+        }
+
+        #emi-slider::-webkit-slider-thumb {
+            border-color: #8B5CF6;
+        }
+
+        #expense-slider::-webkit-slider-thumb {
+            border-color: #F59E0B;
+        }
+
+        #savings-slider::-webkit-slider-thumb {
+            border-color: #22C55E;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* SVG Graph Styles */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Layout Container -->
+    <div
+        class="w-full max-w-[430px] h-screen flex flex-col bg-[#F8FAFC] relative overflow-hidden shadow-2xl rounded-xl">
+
+        <!-- Status Bar -->
+        <div class="bg-[#0F172A] px-6 pt-2 pb-1 flex items-center justify-between text-white text-xs font-medium">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <div class="flex gap-0.5">
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm"></div>
+                    <div class="w-1 h-2.5 bg-white rounded-sm opacity-40"></div>
+                </div>
+                <span>5G</span>
+                <div class="w-6 h-3 border border-white rounded-sm relative">
+                    <div class="absolute inset-0.5 bg-[#22C55E] rounded-[1px]" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden pb-20 animate-slide-in">
+            <div class="pb-6">
+                <!-- Header -->
+                <div class="bg-[#0F172A] px-5 pb-5 pt-4 rounded-b-3xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="window.location.href='index.html'"
+                            class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hover:bg-[#334155] transition-colors">
+                            <i data-lucide="arrow-left" class="w-[18px] h-[18px] text-white"></i>
+                        </button>
+                        <div class="flex-1">
+                            <h1 class="text-white text-lg font-bold">Scenario Simulator</h1>
+                            <p class="text-[#94A3B8] text-xs">Test "What if" scenarios</p>
+                        </div>
+                        <button id="reset-btn" onclick="resetSim()"
+                            class="w-9 h-9 bg-[#1E293B] rounded-xl flex items-center justify-center hidden hover:bg-[#334155] transition-colors">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#94A3B8]"></i>
+                        </button>
+                    </div>
+
+                    <!-- Side-by-side Tree Comparison -->
+                    <div class="flex items-center justify-around">
+                        <div class="text-center">
+                            <p class="text-[#64748B] text-[10px] mb-1">Current</p>
+
+                            <!-- Static SVGs to mimic component -->
+                            <div class="relative w-[100px] h-[100px] mx-auto opacity-80">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <ellipse cx="50" cy="90" rx="30" ry="10" fill="#92400E" opacity="0.3" />
+                                    <!-- Trunk -->
+                                    <path d="M45,90 Q40,60 50,40 L55,40 Q60,60 55,90 Z" fill="#92400E" />
+                                    <!-- Leaves (smaller scale since treeHealth=72 roughly) -->
+                                    <circle cx="35" cy="40" r="15" fill="#22C55E" opacity="0.8" />
+                                    <circle cx="65" cy="35" r="15" fill="#22C55E" opacity="0.8" />
+                                    <circle cx="50" cy="25" r="22" fill="#22C55E" opacity="0.9" />
+                                </svg>
+                            </div>
+
+                            <p class="text-white text-xs mt-1 font-semibold">Score: 72</p>
+                        </div>
+                        <div class="text-[#64748B] text-lg">→</div>
+                        <div class="text-center">
+                            <p class="text-[#22C55E] text-[10px] mb-1 font-semibold">Simulated</p>
+
+                            <div class="relative w-[100px] h-[100px] mx-auto"
+                                style="transition: transform 0.3s ease-out" id="sim-tree">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <ellipse cx="50" cy="90" rx="30" ry="10" fill="#92400E" opacity="0.3" />
+                                    <!-- Trunk -->
+                                    <path d="M45,90 Q40,60 50,40 L55,40 Q60,60 55,90 Z" fill="#92400E" />
+                                    <!-- Leaves that grow -->
+                                    <circle cx="35" cy="40" r="15" fill="#22C55E" opacity="0.8" class="sim-leaf" />
+                                    <circle cx="65" cy="35" r="15" fill="#22C55E" opacity="0.8" class="sim-leaf" />
+                                    <circle cx="50" cy="25" r="22" fill="#22C55E" opacity="0.9" class="sim-leaf" />
+
+                                    <!-- Extra dynamic branches/leaves added via JS later -->
+                                    <g id="dynamic-leaves"></g>
+                                </svg>
+                            </div>
+
+                            <p class="text-[#22C55E] text-xs mt-1 font-semibold transition-transform" id="sim-score">
+                                Score: 72
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sliders -->
+                <div class="px-5 mt-5 space-y-4">
+                    <h3 class="text-[#0F172A] text-sm font-semibold">
+                        Adjust Variables
+                    </h3>
+
+                    <!-- Extra EMI -->
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-[#0F172A] text-sm font-semibold">Increase EMI Payment</p>
+                                <p class="text-[#64748B] text-[10px]">Pay more toward debt each month</p>
+                            </div>
+                            <span class="text-[#8B5CF6] text-sm font-bold transition-transform" id="emi-val">
+                                +₹0
+                            </span>
+                        </div>
+                        <input type="range" min="0" max="20000" step="500" value="0" id="emi-slider"
+                            class="w-full text-[#8B5CF6]" oninput="updateSim()" />
+                        <div class="flex justify-between mt-1">
+                            <span class="text-[#94A3B8] text-[10px]">₹0</span>
+                            <span class="text-[#94A3B8] text-[10px]">₹20,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Reduce Expenses -->
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-[#0F172A] text-sm font-semibold">Reduce Monthly Expenses</p>
+                                <p class="text-[#64748B] text-[10px]">Cut discretionary spending</p>
+                            </div>
+                            <span class="text-[#F59E0B] text-sm font-bold transition-transform" id="expense-val">
+                                -₹0
+                            </span>
+                        </div>
+                        <input type="range" min="0" max="15000" step="500" value="0" id="expense-slider"
+                            class="w-full text-[#F59E0B]" oninput="updateSim()" />
+                        <div class="flex justify-between mt-1">
+                            <span class="text-[#94A3B8] text-[10px]">₹0</span>
+                            <span class="text-[#94A3B8] text-[10px]">₹15,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Additional Savings -->
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-[#0F172A] text-sm font-semibold">Boost Monthly Savings</p>
+                                <p class="text-[#64748B] text-[10px]">Allocate more to savings</p>
+                            </div>
+                            <span class="text-[#22C55E] text-sm font-bold transition-transform" id="savings-val">
+                                +₹0
+                            </span>
+                        </div>
+                        <input type="range" min="0" max="20000" step="500" value="0" id="savings-slider"
+                            class="w-full text-[#22C55E]" oninput="updateSim()" />
+                        <div class="flex justify-between mt-1">
+                            <span class="text-[#94A3B8] text-[10px]">₹0</span>
+                            <span class="text-[#94A3B8] text-[10px]">₹20,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projection Chart -->
+                <div class="px-5 mt-5 hidden" id="projection-container">
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 slide-up"
+                        style="animation: slideIn 0.3s forwards">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="sparkles" class="w-[14px] h-[14px] text-[#22C55E]"></i>
+                            <h3 class="text-[#0F172A] text-sm font-semibold">12-Month Projection</h3>
+                        </div>
+                        <div class="h-44 w-full relative">
+                            <!-- Area chart SVG representation -->
+                            <svg viewBox="0 0 100 100" preserveAspectRatio="none"
+                                class="w-full h-full overflow-visible">
+                                <defs>
+                                    <linearGradient id="currentGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#94A3B8" stopOpacity="0.2" />
+                                        <stop offset="95%" stopColor="#94A3B8" stopOpacity="0" />
+                                    </linearGradient>
+                                    <linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#22C55E" stopOpacity="0.3" />
+                                        <stop offset="95%" stopColor="#22C55E" stopOpacity="0" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Static Current Path -->
+                                <path id="chart-path-current-area"
+                                    d="M0,80 L20,75 L40,70 L60,65 L80,60 L100,55 L100,100 L0,100 Z"
+                                    fill="url(#currentGrad)" />
+                                <polyline id="chart-path-current" fill="none" stroke="#94A3B8" stroke-width="2"
+                                    points="0,80 20,75 40,70 60,65 80,60 100,55" />
+
+                                <!-- Dynamic Simulated Path -->
+                                <path id="chart-path-sim-area"
+                                    d="M0,80 L20,70 L40,60 L60,50 L80,40 L100,30 L100,100 L0,100 Z" fill="url(#simGrad)"
+                                    style="transition: d 0.3s ease-out" />
+                                <polyline id="chart-path-sim" fill="none" stroke="#22C55E" stroke-width="2"
+                                    points="0,80 20,70 40,60 60,50 80,40 100,30"
+                                    style="transition: points 0.3s ease-out" />
+                            </svg>
+                        </div>
+
+                        <div class="flex items-center gap-4 mt-2 justify-center">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-3 h-[2px] bg-[#94A3B8]"></div>
+                                <span class="text-[#94A3B8] text-[10px]">Current</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-3 h-[2px] bg-[#22C55E]"></div>
+                                <span class="text-[#22C55E] text-[10px] font-medium">Simulated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact Summary -->
+                    <div class="mt-4 bg-gradient-to-r from-[#F0FDF4] to-[#ECFDF5] rounded-2xl p-4 border border-[#22C55E]/20 slide-up"
+                        style="animation: slideIn 0.3s forwards; animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards;">
+                        <h3 class="text-[#0F172A] text-sm mb-3 font-semibold">Projected Impact</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <p class="text-[#64748B] text-[10px]">Health Score Change</p>
+                                <p class="text-[#22C55E] text-lg font-bold" id="impact-score">+0 pts</p>
+                            </div>
+                            <div>
+                                <p class="text-[#64748B] text-[10px]">Monthly Impact</p>
+                                <p class="text-[#22C55E] text-lg font-bold" id="impact-monthly">₹0</p>
+                            </div>
+                            <div>
+                                <p class="text-[#64748B] text-[10px]">12-Month Savings</p>
+                                <p class="text-[#0F172A] text-lg font-bold" id="impact-yearly">₹0K</p>
+                            </div>
+                            <div>
+                                <p class="text-[#64748B] text-[10px]">Tree Growth</p>
+                                <p class="text-[#22C55E] text-lg font-bold" id="impact-growth">+0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div
+            class="bg-white border-t border-[#E2E8F0] px-2 pb-5 pt-2 flex items-center justify-around absolute bottom-0 w-full z-10">
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group"
+                onclick="window.location.href='index.html'">
+                <i data-lucide="home" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Goals')">
+                <i data-lucide="target" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Goals</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Insights')">
+                <i data-lucide="bar-chart-3" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Insights</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Alerts')">
+                <div class="relative">
+                    <i data-lucide="bell" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                    <div
+                        class="absolute -top-1 -right-1.5 w-4 h-4 bg-[#EF4444] rounded-full flex items-center justify-center text-white text-[9px] font-bold">
+                        3</div>
+                </div>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Alerts</span>
+            </button>
+            <button class="flex flex-col items-center gap-0.5 px-3 py-1 relative group" onclick="alert('Profile')">
+                <i data-lucide="user" class="w-[22px] h-[22px] text-[#94A3B8]" stroke-width="1.8"></i>
+                <span
+                    class="text-[10px] text-[#94A3B8] font-normal group-hover:text-[#0F172A] transition-colors">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Baseline data
+        const baseScore = 72;
+        const totalIncome = 120000;
+
+        let extraEMI = 0;
+        let reducedExpense = 0;
+        let additionalSavings = 0;
+
+        function formatCurrency(val) {
+            return val.toLocaleString('en-IN');
+        }
+
+        function triggerPop(element) {
+            element.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function updateSliderTrack(id, color) {
+            const slider = document.getElementById(id);
+            const min = parseFloat(slider.min) || 0;
+            const max = parseFloat(slider.max);
+            const val = parseFloat(slider.value);
+            const percentage = ((val - min) / (max - min)) * 100;
+            slider.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${percentage}%, #E2E8F0 ${percentage}%, #E2E8F0 100%)`;
+        }
+
+        function updateSim() {
+            // Get values
+            extraEMI = parseInt(document.getElementById('emi-slider').value);
+            reducedExpense = parseInt(document.getElementById('expense-slider').value);
+            additionalSavings = parseInt(document.getElementById('savings-slider').value);
+
+            // Update DOM text
+            const emiEl = document.getElementById('emi-val');
+            const expEl = document.getElementById('expense-val');
+            const savEl = document.getElementById('savings-val');
+
+            if (emiEl.innerText !== '+₹' + formatCurrency(extraEMI)) {
+                emiEl.innerText = '+₹' + formatCurrency(extraEMI);
+                triggerPop(emiEl);
+            }
+            if (expEl.innerText !== '-₹' + formatCurrency(reducedExpense)) {
+                expEl.innerText = '-₹' + formatCurrency(reducedExpense);
+                triggerPop(expEl);
+            }
+            if (savEl.innerText !== '+₹' + formatCurrency(additionalSavings)) {
+                savEl.innerText = '+₹' + formatCurrency(additionalSavings);
+                triggerPop(savEl);
+            }
+
+            // Update slider tracks
+            updateSliderTrack('emi-slider', '#8B5CF6');
+            updateSliderTrack('expense-slider', '#F59E0B');
+            updateSliderTrack('savings-slider', '#22C55E');
+
+            // Calculate Simulation Outputs (mimicking React component)
+            const bonusSavings = ((additionalSavings + reducedExpense) / totalIncome) * 40;
+            const debtBonus = (extraEMI / totalIncome) * 25;
+            const scoreChange = Math.round(bonusSavings + debtBonus);
+            const simScore = Math.min(100, baseScore + scoreChange);
+
+            const totalMonthlyImpact = extraEMI + reducedExpense + additionalSavings;
+            const hasChanges = totalMonthlyImpact > 0;
+
+            // Update UI Elements
+            document.getElementById('sim-score').innerText = `Score: ${simScore}`;
+
+            // Tree scaling effect to mimic growth
+            const scaleFactor = 1 + (scoreChange * 0.015);
+            document.getElementById('sim-tree').style.transform = `scale(${scaleFactor})`;
+
+            // Add a dynamic leaf if score gets high
+            const dynLeaves = document.getElementById('dynamic-leaves');
+            if (simScore > 85 && dynLeaves.children.length === 0) {
+                const newLeaf = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                newLeaf.setAttribute('cx', '48');
+                newLeaf.setAttribute('cy', '10');
+                newLeaf.setAttribute('r', '12');
+                newLeaf.setAttribute('fill', '#84CC16'); // lighter green new growth
+                newLeaf.setAttribute('opacity', '0.9');
+                dynLeaves.appendChild(newLeaf);
+            } else if (simScore <= 85) {
+                dynLeaves.innerHTML = ''; // clear
+            }
+
+            const projContainer = document.getElementById('projection-container');
+            const resetBtn = document.getElementById('reset-btn');
+
+            if (hasChanges) {
+                projContainer.classList.remove('hidden');
+                resetBtn.classList.remove('hidden');
+
+                // Update Impact Summary
+                document.getElementById('impact-score').innerText = `+${scoreChange} pts`;
+                document.getElementById('impact-monthly').innerText = `₹${formatCurrency(totalMonthlyImpact)}`;
+                document.getElementById('impact-yearly').innerText = `₹${((totalMonthlyImpact * 12) / 1000).toFixed(0)}K`;
+                document.getElementById('impact-growth').innerText = `+${Math.round(scoreChange * 1.2)}%`;
+
+                // Update Chart Polygon (Math to steepen the savings curve dynamically)
+                // Assuming points map to X: [0, 20, 40, 60, 80, 100], Y: starts at 80 (bottom = 100)
+                // Base Ys: [80, 75, 70, 65, 60, 55] 
+
+                const slopeFactor = totalMonthlyImpact / 1000; // arbitrary multiplier
+                let pts = [];
+                let d = `M0,80`;
+                for (let i = 0, x = 0; i <= 5; i++, x += 20) {
+                    // base = 80 - (i*5)
+                    // new = base - (i * slopeFactor)
+                    const base = 80 - (i * 5);
+                    const modified = Math.max(0, base - (i * slopeFactor * 0.3));
+                    pts.push(`${x},${modified}`);
+                    d += ` L${x},${modified}`;
+                }
+                d += ` L100,100 L0,100 Z`;
+
+                const polyLine = document.getElementById('chart-path-sim');
+                const polyArea = document.getElementById('chart-path-sim-area');
+
+                polyLine.setAttribute('points', pts.join(' '));
+                polyArea.setAttribute('d', d);
+
+            } else {
+                projContainer.classList.add('hidden');
+                resetBtn.classList.add('hidden');
+            }
+        }
+
+        function resetSim() {
+            document.getElementById('emi-slider').value = 0;
+            document.getElementById('expense-slider').value = 0;
+            document.getElementById('savings-slider').value = 0;
+            updateSim();
+        }
+
+        // Init slider tracks
+        updateSliderTrack('emi-slider', '#8B5CF6');
+        updateSliderTrack('expense-slider', '#F59E0B');
+        updateSliderTrack('savings-slider', '#22C55E');
+    </script>
+</body>
+
+</html>
